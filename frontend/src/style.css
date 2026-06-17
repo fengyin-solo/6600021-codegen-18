@@ -1,2 +1,45 @@
 @tailwind base; @tailwind components; @tailwind utilities;
 body { margin: 0; background: #030712; color: white; font-family: system-ui, sans-serif; }
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.combo-enter-active {
+  animation: combo-in 0.5s ease-out;
+}
+.combo-leave-active {
+  animation: combo-out 0.3s ease-in;
+}
+@keyframes combo-in {
+  0% { transform: translate(-50%, 0) scale(0.5); opacity: 0; }
+  50% { transform: translate(-50%, -20px) scale(1.2); opacity: 1; }
+  100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+}
+@keyframes combo-out {
+  0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -30px) scale(0.8); opacity: 0; }
+}
+
+.answer-enter-active,
+.answer-leave-active {
+  transition: opacity 0.2s ease;
+}
+.answer-enter-from,
+.answer-leave-to {
+  opacity: 0;
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
